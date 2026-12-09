@@ -31,7 +31,7 @@ INTERVAL = int(os.environ.get("CHECK_INTERVAL", "900"))
 
 # False = Browser visible
 # True = Browser hidden
-HEADLESS = os.environ.get("HEADLESS", "true").lower() != "false"
+HEADLESS = os.environ.get("HEADLESS", "true").lower() != "true"
 
 # --once = ek check karke exit (GitHub Actions ke liye)
 ONCE = "--once" in sys.argv
