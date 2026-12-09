@@ -17,7 +17,7 @@ from bs4 import BeautifulSoup
 #           TELEGRAM CONFIGURATION
 # ==========================================
 
-BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN1", "").strip()
 
 CHAT_IDS = [
     chat_id.strip()
