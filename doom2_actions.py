@@ -185,28 +185,13 @@ def load_state():
 
 def launch_browser(p):
     browser = p.chromium.launch(
-        headless=HEADLESS,
-        args=[
-            "--disable-blink-features=AutomationControlled",
-            "--no-sandbox",
-            "--disable-dev-shm-usage",
-        ],
+        headless=HEADLESS
     )
 
     context = browser.new_context(
-        user_agent=USER_AGENT,
         locale="en-IN",
         timezone_id="Asia/Kolkata",
-        viewport={"width": 1366, "height": 900},
-        extra_http_headers={
-            "Accept-Language": "en-IN,en;q=0.9",
-        },
-    )
-
-    # navigator.webdriver ko hide karo, warna Cloudflare bot samajh leta hai
-    context.add_init_script(
-        "Object.defineProperty(navigator, 'webdriver', "
-        "{get: () => undefined})"
+        viewport={"width": 1366, "height": 900}
     )
 
     return browser, context
